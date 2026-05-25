@@ -1,0 +1,34 @@
+{% extends "base_user.html" %}
+{% block title %}Products — WarrantyPro{% endblock %}
+{% set active = 'products' %}
+{% block extra_style %}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.prod-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:24px}
+.prod-card h3{font-size:1rem;margin-bottom:10px;color:#f5a623}
+.prod-card p{color:#aaa;font-size:0.85rem;margin-bottom:6px}
+.prod-card span{color:#fff}
+.invoice-link{color:#60a5fa;font-size:0.82rem;text-decoration:none}
+.empty{color:#555;font-size:0.9rem;padding:20px 0}
+.add-btn{display:inline-block;padding:12px 28px;background:linear-gradient(90deg,#e94560,#f5a623);border-radius:50px;color:#fff;text-decoration:none;font-weight:700;font-size:0.9rem;margin-bottom:28px}
+{% endblock %}
+{% block content %}
+<h1 class="page-title">📦 <span>My Products</span></h1>
+<p class="page-sub">All your registered products</p>
+<a href="/register_product" class="add-btn">➕ Register New Product</a>
+<div class="prod-grid">
+  {% if products %}
+    {% for p in products %}
+    <div class="prod-card">
+      <h3>{{ p.product_name }}</h3>
+      <p>Purchase Date: <span>{{ p.purchase_date }}</span></p>
+      <p>Warranty: <span>{{ p.warranty_period }}</span></p>
+      {% if p.invoice %}
+      <a href="/static/uploads/{{ p.invoice }}" target="_blank" class="invoice-link">📄 View Invoice</a>
+      {% endif %}
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="empty">No products registered yet. <a href="/register_product" style="color:#f5a623">Register one →</a></p>
+  {% endif %}
+</div>
+{% endblock %}

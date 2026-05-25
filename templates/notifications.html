@@ -1,0 +1,41 @@
+{% extends "base_user.html" %}
+{% block title %}Notifications — WarrantyPro{% endblock %}
+{% set active = 'notifications' %}
+{% block extra_style %}
+.notif-list{display:flex;flex-direction:column;gap:14px}
+.notif-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.notif-card h3{font-size:0.95rem;margin-bottom:5px}
+.notif-card p{color:#aaa;font-size:0.82rem}
+.badge{padding:4px 14px;border-radius:20px;font-size:0.75rem;font-weight:600}
+.b-approved{background:rgba(52,211,153,0.2);color:#34d399}
+.b-rejected{background:rgba(233,69,96,0.2);color:#e94560}
+.b-repair{background:rgba(96,165,250,0.2);color:#60a5fa}
+.b-completed{background:rgba(167,139,250,0.2);color:#a78bfa}
+.empty{color:#555;font-size:0.9rem;padding:20px 0}
+{% endblock %}
+{% block content %}
+<h1 class="page-title">🔔 <span>Notifications</span></h1>
+<p class="page-sub">Updates on your warranty claims</p>
+<div class="notif-list">
+  {% if alerts %}
+    {% for c in alerts|reverse %}
+    <div class="notif-card">
+      <div>
+        <h3>{{ c.product_name }} — Claim Update</h3>
+        <p>Issue: {{ c.issue }}</p>
+        {% if c.service_center %}<p>Service Center: {{ c.service_center }}</p>{% endif %}
+        <p>{{ c.updated_at.strftime('%d %b %Y') if c.updated_at else c.created_at.strftime('%d %b %Y') if c.created_at else '' }}</p>
+      </div>
+      <span class="badge
+        {% if c.status=='Approved' %}b-approved
+        {% elif c.status=='Rejected' %}b-rejected
+        {% elif c.status=='In Repair' %}b-repair
+        {% elif c.status=='Completed' %}b-completed
+        {% endif %}">{{ c.status }}</span>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="empty">No notifications yet. Check back after your claims are reviewed.</p>
+  {% endif %}
+</div>
+{% endblock %}

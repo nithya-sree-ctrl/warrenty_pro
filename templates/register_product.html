@@ -1,0 +1,45 @@
+{% extends "base_user.html" %}
+{% block title %}Register Product — WarrantyPro{% endblock %}
+{% set active = 'newclaim' %}
+{% block extra_style %}
+.form-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:36px;max-width:560px}
+.steps-bar{display:flex;gap:0;margin-bottom:32px}
+.step-item{flex:1;text-align:center;padding:10px;font-size:0.82rem;color:#aaa;border-bottom:3px solid rgba(255,255,255,0.1)}
+.step-item.active{color:#f5a623;border-bottom-color:#f5a623;font-weight:600}
+label{display:block;color:#aaa;font-size:0.85rem;margin-bottom:6px;margin-top:18px}
+input,select{width:100%;padding:12px 16px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;color:#fff;font-size:0.95rem;outline:none;transition:border .2s}
+input:focus,select:focus{border-color:#f5a623}
+select option{background:#1a1a2e}
+.btn{width:100%;padding:14px;margin-top:24px;background:linear-gradient(90deg,#e94560,#f5a623);border:none;border-radius:50px;color:#fff;font-size:1rem;font-weight:700;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.file-hint{color:#666;font-size:0.78rem;margin-top:4px}
+{% endblock %}
+{% block content %}
+<h1 class="page-title">➕ <span>New Claim</span></h1>
+<p class="page-sub">Step 1: Register your product first</p>
+<div class="form-card">
+  <div class="steps-bar">
+    <div class="step-item active">1. Register Product</div>
+    <div class="step-item">2. Submit Claim</div>
+  </div>
+  <form method="POST" enctype="multipart/form-data">
+    <label>Product Name</label>
+    <input type="text" name="product_name" placeholder="e.g. Samsung 55 TV" required/>
+    <label>Purchase Date</label>
+    <input type="date" name="purchase_date" required/>
+    <label>Warranty Period</label>
+    <select name="warranty_period" required>
+      <option value="">Select period</option>
+      <option value="6 months">6 Months</option>
+      <option value="1 year">1 Year</option>
+      <option value="2 years">2 Years</option>
+      <option value="3 years">3 Years</option>
+      <option value="5 years">5 Years</option>
+    </select>
+    <label>Upload Invoice / Receipt</label>
+    <input type="file" name="invoice" accept=".pdf,.jpg,.jpeg,.png"/>
+    <p class="file-hint">Accepted: PDF, JPG, PNG</p>
+    <button type="submit" class="btn">Next: Submit Claim →</button>
+  </form>
+</div>
+{% endblock %}

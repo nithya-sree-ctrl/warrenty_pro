@@ -1,0 +1,71 @@
+{% extends "base_admin.html" %}
+{% block title %}Help — WarrantyPro Admin{% endblock %}
+{% set active = 'help' %}
+{% block extra_style %}
+.help-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-bottom:36px}
+.help-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:24px}
+.help-card h3{font-size:1rem;color:#f5a623;margin-bottom:10px}
+.help-card p{color:#aaa;font-size:0.85rem;line-height:1.7}
+.faq{display:flex;flex-direction:column;gap:12px}
+.faq-item{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:16px 20px}
+.faq-item h4{font-size:0.9rem;margin-bottom:6px;color:#fff}
+.faq-item p{color:#aaa;font-size:0.83rem;line-height:1.6}
+.section-title{font-size:1.1rem;font-weight:600;color:#f5a623;margin-bottom:14px}
+.secret-box{background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.3);border-radius:12px;padding:16px 20px;margin-bottom:32px;font-size:0.88rem;color:#f5a623}
+.secret-box strong{color:#fff}
+{% endblock %}
+{% block content %}
+<h1 class="page-title">❓ <span>Admin Help</span></h1>
+<p class="page-sub">Instructions and guide for managing WarrantyPro</p>
+
+<div class="secret-box">
+  🔑 Admin Registration Secret Code: <strong>ADMIN2025</strong> — use this when registering a new admin account.
+</div>
+
+<div class="help-grid">
+  <div class="help-card">
+    <h3>🔔 Notifications</h3>
+    <p>Every time a user files a new warranty claim, it appears in <strong>Notifications</strong> with a badge count. Review and act on pending claims promptly.</p>
+  </div>
+  <div class="help-card">
+    <h3>📋 Managing Claims</h3>
+    <p>Go to <strong>All Claims</strong> to review every claim. You can update the status to Approved, Rejected, In Repair, or Completed and assign a service center.</p>
+  </div>
+  <div class="help-card">
+    <h3>⚠️ Fraud Detection</h3>
+    <p>Claims from users who have filed <strong>3 or more claims</strong> are automatically flagged as Fraud Risk. Review these carefully before approving.</p>
+  </div>
+  <div class="help-card">
+    <h3>📊 Reports</h3>
+    <p>The <strong>Reports</strong> page shows claim statistics by status, total users, fraud count, and claims per user for a full system overview.</p>
+  </div>
+  <div class="help-card">
+    <h3>🏢 Service Centers</h3>
+    <p>When approving or setting a claim to In Repair, assign a <strong>Service Center</strong> from the dropdown. The user will see this in their notifications.</p>
+  </div>
+  <div class="help-card">
+    <h3>👥 User Management</h3>
+    <p>The Dashboard shows total registered users and their claim activity. Monitor fraud-flagged users closely.</p>
+  </div>
+</div>
+
+<p class="section-title">Frequently Asked Questions</p>
+<div class="faq">
+  <div class="faq-item">
+    <h4>How do I approve a claim?</h4>
+    <p>Go to All Claims → find the claim → select "Approved" from the status dropdown → optionally assign a service center → click Update.</p>
+  </div>
+  <div class="faq-item">
+    <h4>What does the fraud flag mean?</h4>
+    <p>It means the user has filed 3 or more claims. It does not auto-reject — you must manually review and decide.</p>
+  </div>
+  <div class="faq-item">
+    <h4>How are users notified of claim updates?</h4>
+    <p>When you update a claim status, the user sees it in their Notifications page inside their dashboard.</p>
+  </div>
+  <div class="faq-item">
+    <h4>Can I add more service centers?</h4>
+    <p>Currently service centers are seeded in the database. To add more, insert documents into the <strong>service_centers</strong> collection in MongoDB.</p>
+  </div>
+</div>
+{% endblock %}

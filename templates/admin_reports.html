@@ -1,0 +1,44 @@
+{% extends "base_admin.html" %}
+{% block title %}Reports — WarrantyPro Admin{% endblock %}
+{% set active = 'reports' %}
+{% block extra_style %}
+.report-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-bottom:36px}
+.report-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:24px}
+.report-card h3{font-size:1rem;color:#f5a623;margin-bottom:16px}
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:0.88rem}
+.stat-row:last-child{border-bottom:none}
+.stat-row span{color:#aaa}
+.stat-row strong{color:#fff}
+table{width:100%;border-collapse:collapse;background:rgba(255,255,255,0.04);border-radius:14px;overflow:hidden}
+th{background:rgba(255,255,255,0.08);padding:12px 16px;text-align:left;font-size:0.82rem;color:#aaa;font-weight:600}
+td{padding:12px 16px;font-size:0.85rem;border-bottom:1px solid rgba(255,255,255,0.06)}
+tr:last-child td{border-bottom:none}
+.section-title{font-size:1.1rem;font-weight:600;color:#f5a623;margin-bottom:14px;margin-top:30px}
+{% endblock %}
+{% block content %}
+<h1 class="page-title">📊 <span>Reports</span></h1>
+<p class="page-sub">System analytics and claim statistics</p>
+<div class="report-grid">
+  <div class="report-card">
+    <h3>Claims by Status</h3>
+    {% for status, count in status_counts.items() %}
+    <div class="stat-row"><span>{{ status }}</span><strong>{{ count }}</strong></div>
+    {% endfor %}
+  </div>
+  <div class="report-card">
+    <h3>Summary</h3>
+    <div class="stat-row"><span>Total Claims</span><strong>{{ all_claims|length }}</strong></div>
+    <div class="stat-row"><span>Total Users</span><strong>{{ all_users|length }}</strong></div>
+    <div class="stat-row"><span>Fraud Flagged</span><strong>{{ all_claims|selectattr('is_fraud')|list|length }}</strong></div>
+  </div>
+</div>
+<p class="section-title">Claims per User</p>
+<table>
+  <thead><tr><th>Username</th><th>Total Claims</th></tr></thead>
+  <tbody>
+    {% for user, count in user_claim_counts.items() %}
+    <tr><td>{{ user }}</td><td>{{ count }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

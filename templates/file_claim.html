@@ -1,0 +1,60 @@
+{% extends "base_user.html" %}
+{% block title %}File Claim — WarrantyPro{% endblock %}
+{% set active = 'newclaim' %}
+{% block extra_style %}
+.form-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:36px;max-width:560px}
+.steps-bar{display:flex;gap:0;margin-bottom:32px}
+.step-item{flex:1;text-align:center;padding:10px;font-size:0.82rem;color:#aaa;border-bottom:3px solid rgba(255,255,255,0.1)}
+.step-item.active{color:#f5a623;border-bottom-color:#f5a623;font-weight:600}
+.step-item.done{color:#34d399;border-bottom-color:#34d399}
+label{display:block;color:#aaa;font-size:0.85rem;margin-bottom:6px;margin-top:18px}
+input,select,textarea{width:100%;padding:12px 16px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;color:#fff;font-size:0.95rem;outline:none;transition:border .2s;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:#f5a623}
+select option{background:#1a1a2e}
+textarea{resize:vertical;min-height:90px}
+.btn{width:100%;padding:14px;margin-top:24px;background:linear-gradient(90deg,#e94560,#f5a623);border:none;border-radius:50px;color:#fff;font-size:1rem;font-weight:700;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.file-hint{color:#666;font-size:0.78rem;margin-top:4px}
+.no-products{background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.3);border-radius:10px;padding:16px;color:#f5a623;font-size:0.9rem}
+.no-products a{color:#e94560}
+{% endblock %}
+{% block content %}
+<h1 class="page-title">📋 <span>File a Claim</span></h1>
+<p class="page-sub">Step 2: Describe the issue with your product</p>
+<div class="form-card">
+  <div class="steps-bar">
+    <div class="step-item done">✅ Product Registered</div>
+    <div class="step-item active">2. Submit Claim</div>
+  </div>
+  {% if products %}
+  <form method="POST" enctype="multipart/form-data">
+    <label>Select Product</label>
+    <select name="product_id" id="productSelect" required onchange="fillProductName(this)">
+      <option value="">Choose a product</option>
+      {% for p in products %}
+      <option value="{{ p._id }}" data-name="{{ p.product_name }}">{{ p.product_name }} ({{ p.purchase_date }})</option>
+      {% endfor %}
+    </select>
+    <input type="hidden" name="product_name" id="productNameInput"/>
+    <label>Describe the Issue</label>
+    <textarea name="issue" placeholder="Describe the problem in detail..." required></textarea>
+    <label>Upload Product Image (optional)</label>
+    <input type="file" name="product_image" accept=".jpg,.jpeg,.png"/>
+    <p class="file-hint">Accepted: JPG, PNG</p>
+    <button type="submit" class="btn">🚀 Submit Claim</button>
+  </form>
+  {% else %}
+  <div class="no-products">
+    ⚠ No products registered yet.<br/>
+    <a href="/register_product">Register a product first →</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block extra_script %}
+<script>
+function fillProductName(sel){
+  document.getElementById('productNameInput').value = sel.options[sel.selectedIndex].dataset.name || '';
+}
+</script>
+{% endblock %}

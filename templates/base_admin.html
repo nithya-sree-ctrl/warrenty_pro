@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{% block title %}WarrantyPro Admin{% endblock %}</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);min-height:100vh;color:#fff}
+    .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:100}
+    .overlay.active{display:block}
+    .side-panel{position:fixed;top:0;left:-290px;width:290px;height:100%;background:linear-gradient(180deg,#0f3460,#533483);z-index:200;transition:left .35s ease;padding:30px 0;box-shadow:4px 0 24px rgba(0,0,0,0.6)}
+    .side-panel.open{left:0}
+    .sp-brand{text-align:center;padding:0 20px 24px;border-bottom:1px solid rgba(255,255,255,0.15)}
+    .sp-brand h2{font-size:1.5rem;background:linear-gradient(90deg,#e94560,#f5a623);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .sp-brand p{font-size:0.75rem;color:#aaa;margin-top:4px}
+    .sp-user{text-align:center;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.1)}
+    .sp-user .avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#e94560,#f5a623);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:0 auto 8px}
+    .sp-user p{font-size:0.85rem;color:#ddd}
+    .sp-user small{color:#aaa;font-size:0.75rem}
+    nav.sp-nav{margin-top:10px}
+    nav.sp-nav a{display:flex;align-items:center;gap:14px;padding:13px 28px;color:#ccc;text-decoration:none;font-size:0.92rem;transition:all .2s;border-left:4px solid transparent;position:relative}
+    nav.sp-nav a:hover,nav.sp-nav a.active{background:rgba(255,255,255,0.1);color:#f5a623;border-left-color:#f5a623}
+    nav.sp-nav a .ic{font-size:1.15rem}
+    .notif-badge{background:#e94560;color:#fff;font-size:0.65rem;font-weight:700;padding:2px 6px;border-radius:20px;margin-left:auto}
+    .sp-logout{margin:20px 28px 0}
+    .sp-logout a{display:block;text-align:center;padding:10px;border:1px solid rgba(233,69,96,0.5);border-radius:10px;color:#e94560;text-decoration:none;font-size:0.88rem;transition:all .2s}
+    .sp-logout a:hover{background:rgba(233,69,96,0.15)}
+    .close-btn{position:absolute;top:14px;right:14px;background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer}
+    .navbar{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.1);position:sticky;top:0;z-index:50}
+    .navbar .logo{font-size:1.4rem;font-weight:800;background:linear-gradient(90deg,#e94560,#f5a623);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+    .menu-btn{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;gap:5px;padding:6px}
+    .menu-btn span{display:block;width:26px;height:3px;background:#f5a623;border-radius:3px}
+    .nb-right{display:flex;align-items:center;gap:16px}
+    .nb-right span{color:#aaa;font-size:0.88rem}
+    .nb-notif{position:relative;cursor:pointer;text-decoration:none;color:#ccc;font-size:1.3rem}
+    .nb-notif .dot{position:absolute;top:-2px;right:-4px;width:10px;height:10px;background:#e94560;border-radius:50%;border:2px solid #1a1a2e}
+    .main{padding:36px 30px;max-width:1200px;margin:0 auto}
+    .page-title{font-size:1.9rem;font-weight:700;margin-bottom:6px}
+    .page-title span{background:linear-gradient(90deg,#e94560,#f5a623);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .page-sub{color:#aaa;margin-bottom:32px;font-size:0.92rem}
+  </style>
+  <style>{% block extra_style %}{% endblock %}</style>
+</head>
+<body>
+<div class="overlay" id="overlay" onclick="closePanel()"></div>
+<div class="side-panel" id="sidePanel">
+  <button class="close-btn" onclick="closePanel()">✕</button>
+  <div class="sp-brand"><h2>⚙ WarrantyPro</h2><p>Admin Panel</p></div>
+  <div class="sp-user">
+    <div class="avatar">🛡️</div>
+    <p>{{ username }}</p>
+    <small>Administrator</small>
+  </div>
+  <nav class="sp-nav">
+    <a href="/admin/dashboard" class="{% if active=='dashboard' %}active{% endif %}"><span class="ic">📊</span> Dashboard</a>
+    <a href="/admin/all_claims" class="{% if active=='claims' %}active{% endif %}"><span class="ic">📋</span> All Claims</a>
+    <a href="/admin/notifications" class="{% if active=='notifications' %}active{% endif %}">
+      <span class="ic">🔔</span> Notifications
+      {% if pending_count and pending_count > 0 %}<span class="notif-badge">{{ pending_count }}</span>{% endif %}
+    </a>
+    <a href="/admin/reports" class="{% if active=='reports' %}active{% endif %}"><span class="ic">📊</span> Reports</a>
+    <a href="/admin/help" class="{% if active=='help' %}active{% endif %}"><span class="ic">❓</span> Help</a>
+  </nav>
+  <div class="sp-logout"><a href="/logout">🚪 Logout</a></div>
+</div>
+<nav class="navbar">
+  <button class="menu-btn" onclick="openPanel()"><span></span><span></span><span></span></button>
+  <a href="/admin/dashboard" class="logo">⚙ WarrantyPro Admin</a>
+  <div class="nb-right">
+    <a href="/admin/notifications" class="nb-notif">🔔{% if pending_count and pending_count > 0 %}<span class="dot"></span>{% endif %}</a>
+    <span>🛡️ {{ username }}</span>
+  </div>
+</nav>
+<div class="main">
+  {% block content %}{% endblock %}
+</div>
+<script>
+  function openPanel(){document.getElementById('sidePanel').classList.add('open');document.getElementById('overlay').classList.add('active');document.body.style.overflow='hidden'}
+  function closePanel(){document.getElementById('sidePanel').classList.remove('open');document.getElementById('overlay').classList.remove('active');document.body.style.overflow=''}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()})
+</script>
+{% block extra_script %}{% endblock %}
+</body>
+</html>

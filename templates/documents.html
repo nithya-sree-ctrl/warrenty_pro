@@ -1,0 +1,62 @@
+{% extends "base_user.html" %}
+{% block title %}Documents — WarrantyPro{% endblock %}
+{% set active = 'documents' %}
+{% block extra_style %}
+.doc-section{margin-bottom:36px}
+.section-title{font-size:1.1rem;font-weight:600;color:#f5a623;margin-bottom:14px}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.doc-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:20px;display:flex;align-items:center;gap:14px}
+.doc-icon{font-size:2rem}
+.doc-info h4{font-size:0.9rem;margin-bottom:4px}
+.doc-info p{color:#aaa;font-size:0.78rem}
+.doc-info a{color:#60a5fa;font-size:0.8rem;text-decoration:none}
+.empty{color:#555;font-size:0.9rem}
+{% endblock %}
+{% block content %}
+<h1 class="page-title">📁 <span>Documents</span></h1>
+<p class="page-sub">All your uploaded invoices and claim images</p>
+
+<div class="doc-section">
+  <p class="section-title">Product Invoices</p>
+  <div class="doc-grid">
+    {% if products %}
+      {% for p in products %}
+        {% if p.invoice %}
+        <div class="doc-card">
+          <div class="doc-icon">📄</div>
+          <div class="doc-info">
+            <h4>{{ p.product_name }}</h4>
+            <p>{{ p.purchase_date }}</p>
+            <a href="/static/uploads/{{ p.invoice }}" target="_blank">View Invoice →</a>
+          </div>
+        </div>
+        {% endif %}
+      {% endfor %}
+    {% else %}
+      <p class="empty">No invoices uploaded yet.</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="doc-section">
+  <p class="section-title">Claim Images</p>
+  <div class="doc-grid">
+    {% if claims %}
+      {% for c in claims %}
+        {% if c.image %}
+        <div class="doc-card">
+          <div class="doc-icon">🖼️</div>
+          <div class="doc-info">
+            <h4>{{ c.product_name }}</h4>
+            <p>{{ c.issue[:40] }}</p>
+            <a href="/static/uploads/{{ c.image }}" target="_blank">View Image →</a>
+          </div>
+        </div>
+        {% endif %}
+      {% endfor %}
+    {% else %}
+      <p class="empty">No claim images uploaded yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

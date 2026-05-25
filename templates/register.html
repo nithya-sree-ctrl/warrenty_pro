@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Register — WarrantyPro</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);min-height:100vh;display:flex;align-items:center;justify-content:center;color:#fff}
+    .card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:40px 36px;width:100%;max-width:440px;backdrop-filter:blur(10px)}
+    .logo{font-size:1.6rem;font-weight:800;background:linear-gradient(90deg,#e94560,#f5a623);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-align:center;margin-bottom:6px}
+    h2{text-align:center;font-size:1.2rem;color:#ccc;margin-bottom:28px;font-weight:400}
+    .role-tabs{display:flex;gap:10px;margin-bottom:24px}
+    .role-tab{flex:1;padding:10px;border:2px solid rgba(255,255,255,0.15);border-radius:10px;background:transparent;color:#ccc;cursor:pointer;font-size:0.9rem;transition:all .2s;text-align:center}
+    .role-tab.active{border-color:#f5a623;color:#f5a623;background:rgba(245,166,35,0.1)}
+    label{display:block;color:#aaa;font-size:0.85rem;margin-bottom:6px;margin-top:16px}
+    input{width:100%;padding:12px 16px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;color:#fff;font-size:0.95rem;outline:none;transition:border .2s}
+    input:focus{border-color:#f5a623}
+    .secret-field{display:none}
+    .btn{width:100%;padding:14px;margin-top:24px;background:linear-gradient(90deg,#e94560,#f5a623);border:none;border-radius:50px;color:#fff;font-size:1rem;font-weight:700;cursor:pointer;transition:transform .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .error{background:rgba(233,69,96,0.2);border:1px solid #e94560;border-radius:10px;padding:10px 14px;color:#e94560;font-size:0.85rem;margin-bottom:16px}
+    .link{text-align:center;margin-top:20px;color:#aaa;font-size:0.88rem}
+    .link a{color:#f5a623;text-decoration:none}
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">⚙ WarrantyPro</div>
+  <h2>Create your account</h2>
+  {% if error %}<div class="error">⚠ {{ error }}</div>{% endif %}
+  <div class="role-tabs">
+    <div class="role-tab active" onclick="setRole('user',this)">👤 User</div>
+    <div class="role-tab" onclick="setRole('admin',this)">🛡️ Admin</div>
+  </div>
+  <form method="POST">
+    <input type="hidden" name="role" id="roleInput" value="user"/>
+    <label>Username</label>
+    <input type="text" name="username" placeholder="Enter username" required/>
+    <label>Password</label>
+    <input type="password" name="password" placeholder="Enter password" required/>
+    <div class="secret-field" id="secretField">
+      <label>Admin Secret Code</label>
+      <input type="text" name="secret_code" placeholder="Enter admin secret code" id="secretInput"/>
+    </div>
+    <button type="submit" class="btn">Register</button>
+  </form>
+  <div class="link">Already have an account? <a href="/login">Login here</a></div>
+</div>
+<script>
+  function setRole(role, el) {
+    document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('roleInput').value = role;
+    const sf = document.getElementById('secretField');
+    const si = document.getElementById('secretInput');
+    if (role === 'admin') { sf.style.display = 'block'; si.required = true; }
+    else { sf.style.display = 'none'; si.required = false; }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{% extends "base_admin.html" %}
+{% block title %}Notifications — WarrantyPro Admin{% endblock %}
+{% set active = 'notifications' %}
+{% block extra_style %}
+.notif-list{display:flex;flex-direction:column;gap:14px}
+.notif-card{background:rgba(255,255,255,0.07);border:1px solid rgba(245,166,35,0.3);border-radius:14px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.notif-card h3{font-size:0.95rem;margin-bottom:5px;color:#fff}
+.notif-card p{color:#aaa;font-size:0.82rem;margin-bottom:3px}
+.new-tag{background:rgba(245,166,35,0.2);color:#f5a623;font-size:0.72rem;padding:2px 10px;border-radius:20px;font-weight:600}
+.fraud-tag{background:rgba(233,69,96,0.15);border:1px solid rgba(233,69,96,0.4);color:#e94560;font-size:0.72rem;padding:2px 8px;border-radius:20px;margin-left:6px}
+.action-link{display:inline-block;padding:8px 18px;background:linear-gradient(90deg,#e94560,#f5a623);border-radius:8px;color:#fff;text-decoration:none;font-size:0.82rem;font-weight:600}
+.empty{color:#555;font-size:0.9rem;padding:20px 0}
+{% endblock %}
+{% block content %}
+<h1 class="page-title">🔔 <span>Notifications</span></h1>
+<p class="page-sub">New warranty claims filed by users that need your attention</p>
+<div class="notif-list">
+  {% if pending_claims %}
+    {% for c in pending_claims|reverse %}
+    <div class="notif-card">
+      <div>
+        <h3>{{ c.product_name }} <span class="new-tag">⏳ Pending</span>{% if c.is_fraud %}<span class="fraud-tag">⚠ Fraud Risk</span>{% endif %}</h3>
+        <p>User: <strong style="color:#fff">{{ c.username }}</strong></p>
+        <p>Issue: {{ c.issue }}</p>
+        <p>Filed: {{ c.created_at.strftime('%d %b %Y, %I:%M %p') if c.created_at else 'N/A' }}</p>
+      </div>
+      <a href="/admin/all_claims" class="action-link">Review →</a>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="empty">✅ No pending claims. All caught up!</p>
+  {% endif %}
+</div>
+{% endblock %}

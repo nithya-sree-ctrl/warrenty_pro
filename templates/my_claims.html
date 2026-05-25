@@ -1,0 +1,44 @@
+{% extends "base_user.html" %}
+{% block title %}My Claims — WarrantyPro{% endblock %}
+{% set active = 'claims' %}
+{% block extra_style %}
+.claim-list{display:flex;flex-direction:column;gap:14px}
+.claim-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:20px 24px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px}
+.claim-card h3{font-size:0.98rem;margin-bottom:6px}
+.claim-card p{color:#aaa;font-size:0.82rem;margin-bottom:3px}
+.badge{padding:4px 14px;border-radius:20px;font-size:0.75rem;font-weight:600}
+.b-pending{background:rgba(245,166,35,0.2);color:#f5a623}
+.b-approved{background:rgba(52,211,153,0.2);color:#34d399}
+.b-rejected{background:rgba(233,69,96,0.2);color:#e94560}
+.b-repair{background:rgba(96,165,250,0.2);color:#60a5fa}
+.b-completed{background:rgba(167,139,250,0.2);color:#a78bfa}
+.fraud-tag{background:rgba(233,69,96,0.15);border:1px solid rgba(233,69,96,0.4);color:#e94560;font-size:0.75rem;padding:3px 10px;border-radius:20px;margin-left:8px}
+.empty{color:#555;font-size:0.9rem;padding:20px 0}
+{% endblock %}
+{% block content %}
+<h1 class="page-title">📋 <span>My Claims</span></h1>
+<p class="page-sub">All your warranty claims and their status</p>
+<div class="claim-list">
+  {% if claims %}
+    {% for c in claims|reverse %}
+    <div class="claim-card">
+      <div>
+        <h3>{{ c.product_name }} {% if c.is_fraud %}<span class="fraud-tag">⚠ Fraud Risk</span>{% endif %}</h3>
+        <p>Issue: {{ c.issue }}</p>
+        <p>Filed: {{ c.created_at.strftime('%d %b %Y') if c.created_at else 'N/A' }}</p>
+        {% if c.service_center %}<p>Service Center: {{ c.service_center }}</p>{% endif %}
+      </div>
+      <span class="badge
+        {% if c.status=='Pending' %}b-pending
+        {% elif c.status=='Approved' %}b-approved
+        {% elif c.status=='Rejected' %}b-rejected
+        {% elif c.status=='In Repair' %}b-repair
+        {% elif c.status=='Completed' %}b-completed
+        {% endif %}">{{ c.status }}</span>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="empty">No claims yet. <a href="/register_product" style="color:#f5a623">File your first claim →</a></p>
+  {% endif %}
+</div>
+{% endblock %}

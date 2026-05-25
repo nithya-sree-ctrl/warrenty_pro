@@ -1,0 +1,91 @@
+{% extends "base_user.html" %}
+{% block title %}Dashboard — WarrantyPro{% endblock %}
+{% block extra_style %}
+.action-btns{display:flex;gap:20px;margin-bottom:40px;flex-wrap:wrap}
+.action-btn{flex:1;min-width:220px;padding:28px 24px;border-radius:18px;border:none;cursor:pointer;font-size:1rem;font-weight:700;color:#fff;transition:transform .2s,box-shadow .2s;text-decoration:none;display:flex;align-items:center;gap:14px}
+.action-btn:hover{transform:translateY(-4px)}
+.btn-claim{background:linear-gradient(135deg,#e94560,#c0392b);box-shadow:0 6px 24px rgba(233,69,96,0.4)}
+.btn-dash{background:linear-gradient(135deg,#533483,#0f3460);box-shadow:0 6px 24px rgba(83,52,131,0.4);border:1px solid rgba(255,255,255,0.1)}
+.action-btn .ab-icon{font-size:2rem}
+.action-btn .ab-text h3{font-size:1.05rem;margin-bottom:4px}
+.action-btn .ab-text p{font-size:0.8rem;opacity:.8;font-weight:400}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-bottom:36px}
+.stat-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:22px;transition:transform .2s}
+.stat-card:hover{transform:translateY(-3px)}
+.stat-card .s-icon{font-size:1.8rem;margin-bottom:10px}
+.stat-card h3{font-size:1.8rem;font-weight:800}
+.stat-card p{color:#aaa;font-size:0.82rem;margin-top:4px}
+.section-title{font-size:1.1rem;font-weight:600;color:#f5a623;margin-bottom:14px}
+.claim-list{display:flex;flex-direction:column;gap:10px}
+.claim-row{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.claim-row h4{font-size:0.92rem}
+.claim-row p{color:#aaa;font-size:0.8rem;margin-top:3px}
+.badge{padding:4px 14px;border-radius:20px;font-size:0.75rem;font-weight:600}
+.b-pending{background:rgba(245,166,35,0.2);color:#f5a623}
+.b-approved{background:rgba(52,211,153,0.2);color:#34d399}
+.b-rejected{background:rgba(233,69,96,0.2);color:#e94560}
+.b-repair{background:rgba(96,165,250,0.2);color:#60a5fa}
+.b-completed{background:rgba(167,139,250,0.2);color:#a78bfa}
+.empty{color:#555;font-size:0.9rem;padding:20px 0}
+{% endblock %}
+{% block content %}
+<h1 class="page-title">📊 <span>Dashboard</span></h1>
+<p class="page-sub">Welcome back, {{ username }}! Here's your warranty overview.</p>
+
+<div class="action-btns">
+  <a href="/register_product" class="action-btn btn-claim">
+    <div class="ab-icon">📋</div>
+    <div class="ab-text"><h3>File a Claim</h3><p>Register product & submit claim</p></div>
+  </a>
+  <a href="/my_claims" class="action-btn btn-dash">
+    <div class="ab-icon">📊</div>
+    <div class="ab-text"><h3>View Dashboard</h3><p>See all your claims & status</p></div>
+  </a>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card" style="border-color:rgba(233,69,96,0.4)">
+    <div class="s-icon">📋</div>
+    <h3 style="color:#e94560">{{ claims|length }}</h3>
+    <p>Total Claims</p>
+  </div>
+  <div class="stat-card" style="border-color:rgba(245,166,35,0.4)">
+    <div class="s-icon">⏳</div>
+    <h3 style="color:#f5a623">{{ claims|selectattr('status','equalto','Pending')|list|length }}</h3>
+    <p>Pending</p>
+  </div>
+  <div class="stat-card" style="border-color:rgba(52,211,153,0.4)">
+    <div class="s-icon">✅</div>
+    <h3 style="color:#34d399">{{ claims|selectattr('status','equalto','Approved')|list|length }}</h3>
+    <p>Approved</p>
+  </div>
+  <div class="stat-card" style="border-color:rgba(96,165,250,0.4)">
+    <div class="s-icon">📦</div>
+    <h3 style="color:#60a5fa">{{ products|length }}</h3>
+    <p>Products</p>
+  </div>
+</div>
+
+<p class="section-title">Recent Claims</p>
+<div class="claim-list">
+  {% if claims %}
+    {% for c in claims[-5:]|reverse %}
+    <div class="claim-row">
+      <div>
+        <h4>{{ c.product_name }} — {{ c.issue[:50] }}</h4>
+        <p>Claim ID: #{{ c._id | string | truncate(8,true,'') }} &nbsp;|&nbsp; {{ c.created_at.strftime('%d %b %Y') if c.created_at else '' }}</p>
+      </div>
+      <span class="badge
+        {% if c.status=='Pending' %}b-pending
+        {% elif c.status=='Approved' %}b-approved
+        {% elif c.status=='Rejected' %}b-rejected
+        {% elif c.status=='In Repair' %}b-repair
+        {% elif c.status=='Completed' %}b-completed
+        {% endif %}">{{ c.status }}</span>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="empty">No claims yet. <a href="/register_product" style="color:#f5a623">File your first claim →</a></p>
+  {% endif %}
+</div>
+{% endblock %}
